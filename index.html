@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Girish Wangikar | AI & ML Engineer</title>
+  <meta name="description" content="Portfolio of Girish Wangikar – NCSU graduate specializing in Agentic AI, Machine Learning, and end-to-end AI platform engineering." />
+  <meta name="theme-color" content="#080c14" />
+
+  <!-- Preconnect for font performance -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Bebas+Neue&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Loading screen -->
+  <div id="loader">
+    <div class="loader-logo">GW<span>.</span></div>
+    <p class="loader-name">Girish Wangikar</p>
+  </div>
+
+  <!-- Progress bar -->
+  <div id="progress-bar"></div>
+
+  <!-- Starfield canvas -->
+  <canvas id="starfield"></canvas>
+
+  <!-- Ambient orbs -->
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <!-- ═══ NAV ═══ -->
+  <nav id="nav">
+    <div class="nav-section-indicator"><div class="nav-indicator-dot"></div></div>
+    <a href="#hero" class="nav-logo">GW<span>.</span></a>
+    <ul class="nav-links">
+      <li><a href="#about"          data-num="01" data-section="about">About</a></li>
+      <li><a href="#skills"         data-num="02" data-section="skills">Skills</a></li>
+      <li><a href="#projects"       data-num="03" data-section="projects">Projects</a></li>
+      <li><a href="#certifications" data-num="04" data-section="certifications">Certifications</a></li>
+      <li><a href="#writing" data-num="05" data-section="writing">Writing</a></li>
+      <li><a href="#contact"        data-num="06" data-section="contact">Contact</a></li>
+      <li><a href="assets/resume/Girish_Wangikar_Resume.pdf" target="_blank" class="nav-cta">Resume</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Toggle navigation menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- Mobile menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#about"          onclick="closeMobile()">01. About</a>
+    <a href="#skills"         onclick="closeMobile()">02. Skills</a>
+    <a href="#projects"       onclick="closeMobile()">03. Projects</a>
+    <a href="#certifications" onclick="closeMobile()">04. Certifications</a>
+    <a href="#writing" onclick="closeMobile()">05. Writing</a>
+    <a href="#contact"        onclick="closeMobile()">06. Contact</a>
+    <a href="assets/resume/Girish_Wangikar_Resume.pdf" target="_blank">Resume ↗</a>
+  </div>
+
+  <!-- ═══ HERO ═══ -->
+  <section id="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="hero-tag"><span class="hero-tag-dot"></span>Open to new opportunities</div>
+        <h1 class="hero-name">
+          <span class="hero-word hero-3d-word" data-text="Girish">Girish</span><br />
+          <span class="hero-word hero-3d-word accent" data-text="Wangikar">Wangikar</span>
+        </h1>
+        <p class="hero-role"><span id="typed-role"></span><span class="typed-cursor">|</span></p>
+        <p class="hero-desc">
+          AI &amp; Machine Learning Engineer with 3+ years of industry experience designing and
+          shipping end-to-end agentic AI systems — from autonomous reasoning pipelines to
+          production-grade AI platforms that perform reliably in the real world.
+        </p>
+        <div class="hero-actions">
+          <a href="#projects" class="btn-primary magnetic-btn"><i class="fas fa-folder-open"></i> View Projects</a>
+          <a href="#contact"  class="btn-outline magnetic-btn"><i class="fas fa-paper-plane"></i> Get in Touch</a>
+        </div>
+        <div class="hero-social">
+          <a href="https://github.com/GirishWangikar" target="_blank" class="hero-social-link">
+            <div class="social-icon-box"><i class="fab fa-github"></i></div>
+            <span class="social-label">GitHub</span>
+          </a>
+          <a href="https://www.linkedin.com/in/girish-wangikar/" target="_blank" class="hero-social-link">
+            <div class="social-icon-box"><i class="fab fa-linkedin-in"></i></div>
+            <span class="social-label">LinkedIn</span>
+          </a>
+          <a href="https://medium.com/@girishwangikar" target="_blank" class="hero-social-link">
+            <div class="social-icon-box"><i class="fab fa-medium"></i></div>
+            <span class="social-label">Medium</span>
+          </a>
+          <a href="https://huggingface.co/girishwangikar" target="_blank" class="hero-social-link">
+            <div class="social-icon-box hf-icon">🤗</div>
+            <span class="social-label">HuggingFace</span>
+          </a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-item"><span class="stat-num">10+</span><span class="stat-label">AI Projects</span></div>
+          <div class="stat-item"><span class="stat-num">6+</span><span class="stat-label">Certifications</span></div>
+          <div class="stat-item"><span class="stat-num">3+</span><span class="stat-label">Years in Industry</span></div>
+        </div>
+      </div>
+
+      <!-- Code card -->
+      <div class="hero-card-wrap">
+        <div class="hero-card-shadow"></div>
+        <div class="hero-card tilt-card">
+          <div class="tilt-content">
+            <div class="card-topbar">
+              <span class="card-dot r"></span><span class="card-dot a"></span><span class="card-dot g"></span>
+              <span class="card-filename">girish_wangikar.py</span>
+            </div>
+            <div class="card-body tilt-float">
+              <span class="cl"><span class="cc"># Agentic AI Engineer · Builder · Researcher</span></span>
+              <span class="cl">&nbsp;</span>
+              <span class="cl"><span class="ck">class</span> <span class="cf">GirishWangikar</span><span class="cb">:</span></span>
+              <span class="cl">  <span class="ck">def</span> <span class="cf">__init__</span><span class="cb">(self):</span></span>
+              <span class="cl">    self.<span class="cv">education</span> = <span class="cs">"NCSU '24, Data Science Track"</span></span>
+              <span class="cl">    self.<span class="cv">focus</span> = <span class="cb">[</span></span>
+              <span class="cl">      <span class="cs">"Agentic AI Systems"</span>,</span>
+              <span class="cl">      <span class="cs">"End-to-End AI Platforms"</span>,</span>
+              <span class="cl">      <span class="cs">"ML Engineering"</span>,</span>
+              <span class="cl">      <span class="cs">"Data Science"</span>,</span>
+              <span class="cl">    <span class="cb">]</span></span>
+              <span class="cl">    self.<span class="cv">cloud</span> = <span class="cb">[</span><span class="cs">"GCP"</span>, <span class="cs">"AWS"</span><span class="cb">]</span></span>
+              <span class="cl">    self.<span class="cv">open_to_build</span> = <span class="ck">True</span></span>
+              <span class="cl">&nbsp;</span>
+              <span class="cl">  <span class="ck">def</span> <span class="cf">mission</span><span class="cb">(self):</span></span>
+              <span class="cl">    <span class="ck">return</span> <span class="cs">"Ship AI that thinks and acts autonomously"</span></span>
+              <span class="cl">&nbsp;</span>
+              <span class="cl"><span class="cv">me</span> = <span class="cf">GirishWangikar</span><span class="cb">()</span></span>
+              <span class="cl"><span class="cf">print</span><span class="cb">(</span>me.<span class="cf">mission</span><span class="cb">())</span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ ABOUT ═══ -->
+  <section id="about">
+    <div class="section-inner">
+      <div class="about-header">
+        <p class="section-eyebrow">About</p>
+        <h2 class="section-title" id="about-title">AI and ML Engineer <em style="color:var(--cyan);font-style:normal">building agentic systems</em></h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-img-wrap tilt-card" id="about-image">
+          <span class="corner-line corner-tl"></span>
+          <span class="corner-line corner-br"></span>
+          <div class="about-img-frame">
+            <div class="about-photo-glow"></div>
+            <img src="assets/images/profile_photo.jpg" alt="Girish Wangikar" width="644" height="711" />
+            <div class="about-exp-badge">
+              <span class="badge-num">NCSU</span>
+              <span class="badge-text">Data Science · Track '24</span>
+            </div>
+          </div>
+        </div>
+        <div class="about-body">
+          <p class="about-intro">I'm an <strong>AI and Machine Learning engineer</strong> with a graduate degree from <strong>NC State University</strong>, specializing in the Data Science track. My work is rooted in turning complex problem statements into intelligent, autonomous systems.</p>
+          <p>My current focus is <strong>agentic AI</strong> — building systems where models don't just predict, but plan, reason, use tools, and execute multi-step workflows. I work across the full stack: problem framing, data pipelines, model development, and deploying platforms that scale.</p>
+          <p>Outside of building, I write about AI on Medium, publish open experiments on Hugging Face, and believe the best learning happens by sharing what you've built.</p>
+          <div class="about-facts">
+            <div class="fact-item fact-chip"><span class="fact-chip-icon"><i class="fas fa-graduation-cap"></i></span>NCSU — Data Science Track</div>
+            <div class="fact-item fact-chip"><span class="fact-chip-icon"><i class="fas fa-map-marker-alt"></i></span>Minnesota, US</div>
+            <div class="fact-item fact-chip"><span class="fact-chip-icon"><i class="fas fa-robot"></i></span>Agentic AI / LLMs / GCP</div>
+            <div class="fact-item fact-chip"><span class="fact-chip-icon"><i class="fas fa-envelope"></i></span>wangikar.girish@gmail.com</div>
+          </div>
+          <div class="about-links">
+            <a href="https://gw-project-library.pages.dev/" target="_blank" class="link-chip"><i class="fas fa-book"></i> Projects Library</a>
+            <a href="https://medium.com/@girishwangikar" target="_blank" class="link-chip"><i class="fab fa-medium"></i> Medium</a>
+            <a href="https://huggingface.co/girishwangikar" target="_blank" class="link-chip">🤗 HuggingFace</a>
+            <a href="https://www.linkedin.com/in/girish-wangikar/" target="_blank" class="link-chip"><i class="fab fa-linkedin-in"></i> LinkedIn</a>
+            <a href="https://github.com/GirishWangikar" target="_blank" class="link-chip"><i class="fab fa-github"></i> GitHub</a>
+            <a href="assets/resume/Girish_Wangikar_Resume.pdf" target="_blank" class="link-chip"><i class="fas fa-file-pdf"></i> Resume</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ SKILLS ═══ -->
+  <section id="skills">
+    <div class="section-inner">
+      <div class="skills-intro">
+        <p class="section-eyebrow">Expertise</p>
+        <h2 class="section-title">Full-stack AI engineering</h2>
+        <p class="section-sub">From agentic reasoning systems to production ML platforms — spanning the entire data-to-deployment lifecycle.</p>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-category tilt-card">
+          <div class="skill-cat-icon"><i class="fas fa-robot"></i></div>
+          <h3 class="skill-cat-title">Agentic AI & LLM Systems</h3>
+          <div class="skill-tags">
+            <span class="skill-tag">LangChain</span><span class="skill-tag">LangGraph</span><span class="skill-tag">AutoGen</span><span class="skill-tag">CrewAI</span><span class="skill-tag">RAG Pipelines</span><span class="skill-tag">Tool-Use Agents</span><span class="skill-tag">Model Context Protocol (MCP)</span><span class="skill-tag">Multi-Agent Orchestration</span><span class="skill-tag">Vector Databases</span><span class="skill-tag">OpenAI API</span><span class="skill-tag">Vertex AI</span><span class="skill-tag">Gemini</span><span class="skill-tag">Claude API</span>
+          </div>
+        </div>
+        <div class="skill-category tilt-card">
+          <div class="skill-cat-icon"><i class="fas fa-cloud"></i></div>
+          <h3 class="skill-cat-title">Cloud & AI Platform (GCP/AWS)</h3>
+          <div class="skill-tags">
+            <span class="skill-tag">Google Cloud Platform</span><span class="skill-tag">Vertex AI Pipelines</span><span class="skill-tag">BigQuery</span><span class="skill-tag">Cloud Run</span><span class="skill-tag">AWS SageMaker</span><span class="skill-tag">AWS Lambda</span><span class="skill-tag">Docker</span><span class="skill-tag">Kubernetes</span>
+          </div>
+        </div>
+        <div class="skill-category tilt-card">
+          <div class="skill-cat-icon"><i class="fas fa-brain"></i></div>
+          <h3 class="skill-cat-title">Machine Learning & Deep Learning</h3>
+          <div class="skill-tags">
+            <span class="skill-tag">PyTorch</span><span class="skill-tag">TensorFlow</span><span class="skill-tag">Scikit-learn</span><span class="skill-tag">Hugging Face</span><span class="skill-tag">Computer Vision</span><span class="skill-tag">NLP</span><span class="skill-tag">PEFT / LoRA</span>
+          </div>
+        </div>
+        <div class="skill-category tilt-card">
+          <div class="skill-cat-icon"><i class="fas fa-database"></i></div>
+          <h3 class="skill-cat-title">Data Engineering & Analytics</h3>
+          <div class="skill-tags">
+            <span class="skill-tag">Python</span><span class="skill-tag">SQL</span><span class="skill-tag">Pandas</span><span class="skill-tag">Apache Spark</span><span class="skill-tag">ETL Pipelines</span><span class="skill-tag">Feature Engineering</span><span class="skill-tag">Streamlit</span><span class="skill-tag">Gradio</span>
+          </div>
+        </div>
+        <div class="skill-category tilt-card">
+          <div class="skill-cat-icon"><i class="fas fa-code-branch"></i></div>
+          <h3 class="skill-cat-title">MLOps & Development</h3>
+          <div class="skill-tags">
+            <span class="skill-tag">MLflow</span><span class="skill-tag">Weights &amp; Biases</span><span class="skill-tag">FastAPI</span><span class="skill-tag">CI/CD</span><span class="skill-tag">Git</span><span class="skill-tag">Linux</span><span class="skill-tag">REST APIs</span>
+          </div>
+        </div>
+        <div class="skill-category tilt-card">
+          <div class="skill-cat-icon"><i class="fas fa-chart-line"></i></div>
+          <h3 class="skill-cat-title">Visualization & Insights</h3>
+          <div class="skill-tags">
+            <span class="skill-tag">Matplotlib</span><span class="skill-tag">Plotly</span><span class="skill-tag">Seaborn</span><span class="skill-tag">Power BI</span><span class="skill-tag">Tableau</span><span class="skill-tag">Jupyter</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ PROJECTS ═══ -->
+  <section id="projects">
+    <div class="section-inner">
+      <div class="projects-header">
+        <div>
+          <h2 class="section-title">Projects</h2>
+          <p class="section-sub" style="margin-top:-0.5rem">Autonomous agents, ML pipelines, and AI platforms shipped end-to-end.</p>
+        </div>
+        <a href="https://gw-project-library.pages.dev/" target="_blank" class="btn-outline magnetic-btn"><i class="fas fa-book"></i> All on Project Library</a>
+      </div>
+      <div class="projects-grid">
+        <div class="project-card tilt-card">
+          <div class="tilt-content">
+            <div class="project-top">
+              <div class="project-icon"><i class="fas fa-file-alt"></i></div>
+              <div class="project-links">
+                <a href="https://resume-ats-analysis.pages.dev" target="_blank" class="project-link"><i class="fas fa-external-link-alt"></i></a>
+                <a href="https://medium.com/@girishwangikar/ats-proof-your-resume-the-ai-revolution-in-job-applications-a51bbc830822" target="_blank" class="project-link"><i class="fab fa-medium"></i></a>
+              </div>
+            </div>
+            <h3 class="project-title">Resume ATS Analyzer</h3>
+            <p class="project-desc">An AI-powered resume optimization suite offering ATS scoring, job-match analysis, rephrasing, cover-letter generation, and interview preparation.</p>
+            <div class="project-stack"><span class="stack-tag">JS</span><span class="stack-tag">HTML</span><span class="stack-tag">PyPDF</span><span class="stack-tag">Python</span><span class="stack-tag">python-docx</span><span class="stack-tag">LLM</span></div>
+          </div>
+        </div>
+        <div class="project-card tilt-card">
+          <div class="tilt-content">
+            <div class="project-top">
+              <div class="project-icon"><i class="fas fa-robot"></i></div>
+              <div class="project-links">
+                <a href="https://rag-pdf-qa.pages.dev" target="_blank" class="project-link"><i class="fas fa-external-link-alt"></i></a>
+                <a href="https://medium.com/@girishwangikar/enhancing-q-a-with-rag-technology-501454c009ad" target="_blank" class="project-link"><i class="fab fa-medium"></i></a>
+              </div>
+            </div>
+            <h3 class="project-title">RAG PDF Q&amp;A</h3>
+            <p class="project-desc">A retrieval-augmented Q&amp;A system where users upload a PDF and ask natural-language questions. Uses client-side PDF processing, Workers AI embeddings, Cloudflare Vectorize, and Groq Llama 3.1 for grounded answers with confidence scoring.</p>
+            <div class="project-stack"><span class="stack-tag">Generative AI</span><span class="stack-tag">RAG</span><span class="stack-tag">Vector Database</span><span class="stack-tag">Edge Computing</span><span class="stack-tag">Serverless</span><span class="stack-tag">NLP</span></div>
+          </div>
+        </div>
+        <div class="project-card tilt-card">
+          <div class="tilt-content">
+            <div class="project-top">
+              <div class="project-icon"><i class="fas fa-chart-line"></i></div>
+              <div class="project-links">
+                <a href="https://data-analysis-smolagents.pages.dev" target="_blank" class="project-link"><i class="fas fa-external-link-alt"></i></a>
+                <a href="https://medium.com/@girishwangikar/building-an-ai-powered-data-analysis-assistant-with-smolagents-280ea8d17e0d" target="_blank" class="project-link"><i class="fab fa-medium"></i></a>
+              </div>
+            </div>
+            <h3 class="project-title">Data Analysis Assistant</h3>
+            <p class="project-desc">A browser-first data analysis tool that processes CSVs entirely client-side to generate statistics, heatmaps, distributions, and feature engineering suggestions. Includes a Groq-powered agent that answers questions using the actual dataset.</p>
+            <div class="project-stack"><span class="stack-tag">Python</span><span class="stack-tag">Groq</span><span class="stack-tag">Cloudflare</span><span class="stack-tag">NLP</span><span class="stack-tag">LLM</span></div>
+          </div>
+        </div>
+        <div class="project-card tilt-card">
+          <div class="tilt-content">
+            <div class="project-top">
+              <div class="project-icon"><i class="fas fa-eye"></i></div>
+              <div class="project-links">
+                <a href="https://arxiv-lens.pages.dev/" target="_blank" class="project-link"><i class="fas fa-external-link-alt"></i></a>
+              </div>
+            </div>
+            <h3 class="project-title">ArXiv Lens</h3>
+            <p class="project-desc">An AI-powered academic paper analyzer that explains research papers in plain English, simulates expert peer-review panels, and supports multiple explanation levels (ELI5 → Expert).</p>
+            <div class="project-stack"><span class="stack-tag">HTML</span><span class="stack-tag">CSS</span><span class="stack-tag">JS</span><span class="stack-tag">Cloudflare</span><span class="stack-tag">Generative AI</span><span class="stack-tag">Multi-Agent AI</span><span class="stack-tag">AI Workflows</span></div>
+          </div>
+        </div>
+        <div class="project-card tilt-card">
+          <div class="tilt-content">
+            <div class="project-top">
+              <div class="project-icon"><i class="fas fa-layer-group"></i></div>
+              <div class="project-links">
+                <a href="https://flashcard-generator-forge.pages.dev/" target="_blank" class="project-link"><i class="fas fa-external-link-alt"></i></a>
+              </div>
+            </div>
+            <h3 class="project-title">FlashForge Flashcard Generator</h3>
+            <p class="project-desc">An AI-powered tool that converts any PDF into structured flashcards with Bloom's Taxonomy alignment, difficulty levels, and export formats including Anki, Quizlet, CSV, JSON, and Markdown.</p>
+            <div class="project-stack"><span class="stack-tag">Generative AI</span><span class="stack-tag">LLM Applications</span><span class="stack-tag">AI Study Assistant</span><span class="stack-tag">NLP</span><span class="stack-tag">JS</span><span class="stack-tag">CSS</span><span class="stack-tag">HTML</span></div>
+          </div>
+        </div>
+        <div class="project-card tilt-card">
+          <div class="tilt-content">
+            <div class="project-top">
+              <div class="project-icon"><i class="fas fa-code"></i></div>
+              <div class="project-links">
+                <a href="https://codeassist-ai.pages.dev" target="_blank" class="project-link"><i class="fas fa-external-link-alt"></i></a>
+                <a href="https://medium.com/@girishwangikar/codeassist-ai-59984dcc3b40" target="_blank" class="project-link"><i class="fab fa-medium"></i></a>
+              </div>
+            </div>
+            <h3 class="project-title">CodeAssist AI</h3>
+            <p class="project-desc">A production-ready coding assistant built on a serverless architecture with real-time token streaming, custom markdown rendering, and a secure API proxy deployed globally on Cloudflare's edge network.</p>
+            <div class="project-stack"><span class="stack-tag">REST API</span><span class="stack-tag">Serverless Architecture</span><span class="stack-tag">AI Integration</span><span class="stack-tag">Streaming APIs</span><span class="stack-tag">HTML</span><span class="stack-tag">CSS</span><span class="stack-tag">NLP</span><span class="stack-tag">JS</span><span class="stack-tag">LLM</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ CERTIFICATIONS ═══ -->
+  <section id="certifications">
+    <div class="section-inner">
+      <div class="cert-header">
+        <p class="section-eyebrow">Credentials</p>
+        <h2 class="section-title">Certifications &amp; <em style="color:var(--cyan);font-style:normal">Specializations</em></h2>
+        <p class="section-sub">Industry-recognized credentials spanning cloud platforms, generative AI, data science, and graph databases.</p>
+      </div>
+      <div class="cert-showcase">
+        <div class="cert-showcase-item">
+          <div class="cert-showcase-icon"><i class="fas fa-cloud"></i></div>
+          <div class="cert-showcase-body">
+            <h3 class="cert-showcase-title">OCI Generative AI Certified Professional</h3>
+            <p class="cert-showcase-org">Oracle Cloud Infrastructure</p>
+          </div>
+          <a href="assets/certs/OCI%20Generative%20AI%20Certified%20Professional.pdf" target="_blank" class="cert-showcase-link"><i class="fas fa-external-link-alt"></i> Open</a>
+        </div>
+        <div class="cert-showcase-item">
+          <div class="cert-showcase-icon"><i class="fas fa-code-branch"></i></div>
+          <div class="cert-showcase-body">
+            <h3 class="cert-showcase-title">Neo4j Certified Professional</h3>
+            <p class="cert-showcase-org">Neo4j GraphAcademy</p>
+          </div>
+          <a href="assets/certs/Neo4j%20Certified%20Professional.pdf" target="_blank" class="cert-showcase-link"><i class="fas fa-external-link-alt"></i> Open</a>
+        </div>
+        <div class="cert-showcase-item">
+          <div class="cert-showcase-icon"><i class="fas fa-google"></i></div>
+          <div class="cert-showcase-body">
+            <h3 class="cert-showcase-title">Google Cloud Platform Specialization</h3>
+            <p class="cert-showcase-org">Google Cloud / Coursera</p>
+          </div>
+          <a href="assets/certs/GCP%20specialization%20certificate.pdf" target="_blank" class="cert-showcase-link"><i class="fas fa-external-link-alt"></i> Open</a>
+        </div>
+        <div class="cert-showcase-item">
+          <div class="cert-showcase-icon"><i class="fas fa-brain"></i></div>
+          <div class="cert-showcase-body">
+            <h3 class="cert-showcase-title">DataLab Master Practitioner</h3>
+            <p class="cert-showcase-org">DataLab</p>
+          </div>
+          <a href="assets/certs/DataLab%20Master%20Practitioner.pdf" target="_blank" class="cert-showcase-link"><i class="fas fa-external-link-alt"></i> Open</a>
+        </div>
+        <div class="cert-showcase-item">
+          <div class="cert-showcase-icon"><i class="fas fa-graduation-cap"></i></div>
+          <div class="cert-showcase-body">
+            <h3 class="cert-showcase-title">DataLab Scholar</h3>
+            <p class="cert-showcase-org">DataLab</p>
+          </div>
+          <a href="assets/certs/DataLab%20Scholar.pdf" target="_blank" class="cert-showcase-link"><i class="fas fa-external-link-alt"></i> Open</a>
+        </div>
+        <div class="cert-showcase-item">
+          <div class="cert-showcase-icon"><i class="fas fa-cube"></i></div>
+          <div class="cert-showcase-body">
+            <h3 class="cert-showcase-title">TensorFlow Developer Certificate</h3>
+            <p class="cert-showcase-org">TensorFlow / Google</p>
+          </div>
+          <a href="assets/certs/TF%20certificate.pdf" target="_blank" class="cert-showcase-link"><i class="fas fa-external-link-alt"></i> Open</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ WRITING ═══ -->
+  <section id="writing">
+    <div class="section-inner">
+      <div class="writing-promo">
+        <div class="writing-content">
+          <p class="section-eyebrow">Writing</p>
+          <h2 class="section-title">Ideas on&nbsp;AI,<br />engineering &amp; <em style="color:var(--cyan);font-style:normal">what's next</em></h2>
+          <p class="writing-desc">I write regularly about agentic AI architectures, LLM evaluations, and ML engineering patterns — bridging research papers and practical implementation. Published on Medium.</p>
+          <div class="writing-topics">
+            <span class="writing-topic">Agentic AI</span>
+            <span class="writing-topic">Industry AI</span>
+            <span class="writing-topic">ML Platforms</span>
+            <span class="writing-topic">Data Science</span>
+          </div>
+          <a href="https://medium.com/@girishwangikar" target="_blank" class="writing-cta magnetic-btn">
+            <span>Read on Medium</span>
+            <i class="fab fa-medium"></i>
+          </a>
+        </div>
+        <div class="writing-visual">
+          <div class="writing-counter">
+            <span class="writing-counter-num">10+</span>
+            <span class="writing-counter-label">Articles published</span>
+          </div>
+          <div class="writing-platforms">
+            <div class="writing-platform">
+              <i class="fab fa-medium"></i>
+              <div>
+                <span class="writing-platform-name">Medium</span>
+                <span class="writing-platform-handle">@girishwangikar</span>
+              </div>
+            </div>
+            <div class="writing-platform">
+              <span class="hf-icon" style="font-size:1.1rem">🤗</span>
+              <div>
+                <span class="writing-platform-name">Hugging Face</span>
+                <span class="writing-platform-handle">@girishwangikar</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ CONTACT ═══ -->
+  <section id="contact">
+    <div class="section-inner">
+      <div class="contact-header">
+        <p class="section-eyebrow">Get in Touch</p>
+        <h2 class="section-title">Let's <em style="color:var(--cyan);font-style:normal">build something</em></h2>
+        <p class="section-sub" style="margin-top:-0.5rem">Have an interesting problem or project idea? Always open to conversations about agentic AI and what's possible.</p>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-info">
+          <p>If you have an interesting problem, a project idea, or just want to talk about agentic AI and what's possible — feel free to reach out. Always happy to exchange ideas with people building in this space.</p>
+          <div class="contact-method">
+            <div class="cm-icon"><i class="fas fa-envelope"></i></div>
+            <div class="cm-text"><p class="cm-label">Email</p><a href="mailto:wangikar.girish@gmail.com" class="cm-value">wangikar.girish@gmail.com</a></div>
+          </div>
+          <div class="contact-method">
+            <div class="cm-icon"><i class="fas fa-phone"></i></div>
+            <div class="cm-text"><p class="cm-label">Phone</p><span class="cm-value">+1 (984) 944-3688</span></div>
+          </div>
+          <div class="contact-method">
+            <div class="cm-icon"><i class="fas fa-map-marker-alt"></i></div>
+            <div class="cm-text"><p class="cm-label">Location</p><span class="cm-value">Minnesota, US</span></div>
+          </div>
+        </div>
+        <div class="contact-form-wrap">
+          <form class="contact-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+            <div class="form-row">
+              <div class="form-group"><label for="name">Name</label><input type="text" id="name" name="name" placeholder="Your name" required /></div>
+              <div class="form-group"><label for="email">Email</label><input type="email" id="email" name="email" placeholder="your@email.com" required /></div>
+            </div>
+            <div class="form-group"><label for="subject">Subject</label><input type="text" id="subject" name="subject" placeholder="What's this about?" /></div>
+            <div class="form-group"><label for="message">Message</label><textarea id="message" name="message" rows="6" placeholder="Your message..." required></textarea></div>
+            <button type="submit" class="form-submit magnetic-btn"><i class="fas fa-paper-plane"></i> Send Message</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ FOOTER ═══ -->
+  <footer>
+    <div class="footer-inner">
+      <p class="footer-left">Designed &amp; Built by <span>Girish Wangikar</span> · <span>2024–2026</span></p>
+      <div class="footer-social">
+        <a href="https://github.com/GirishWangikar" target="_blank" class="footer-social-link">
+          <div class="footer-icon-box"><i class="fab fa-github"></i></div>
+          <span class="footer-social-label">GitHub</span>
+        </a>
+        <a href="https://www.linkedin.com/in/girish-wangikar/" target="_blank" class="footer-social-link">
+          <div class="footer-icon-box"><i class="fab fa-linkedin-in"></i></div>
+          <span class="footer-social-label">LinkedIn</span>
+        </a>
+        <a href="https://medium.com/@girishwangikar" target="_blank" class="footer-social-link">
+          <div class="footer-icon-box"><i class="fab fa-medium"></i></div>
+          <span class="footer-social-label">Medium</span>
+        </a>
+        <a href="https://huggingface.co/girishwangikar" target="_blank" class="footer-social-link">
+          <div class="footer-icon-box hf-icon">🤗</div>
+          <span class="footer-social-label">HuggingFace</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <button class="scroll-top" id="scrollTop" aria-label="Scroll to top"><i class="fas fa-arrow-up"></i></button>
+
+  <!-- Config (edit this for content changes) -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="config.js"></script>
+
+  <!-- Main script -->
+  <script src="script.js"></script>
+</body>
+</html>
